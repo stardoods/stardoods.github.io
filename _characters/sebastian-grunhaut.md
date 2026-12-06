@@ -23,24 +23,44 @@ skills:
 
 relationships:
   ace-nightwing:
-    type: Friend?
-    description: "In the unlikely event there is a catastrophic and completely unintentional accident which casts the flames of the law upon me, I would want this paragon of a lawyer to extinguish them."
+    type: Friend
+    description: "In the unlikely event there is a catastrophic, completely unintentional, accident which casts the flames of the law upon me, I would want this lawyer above all to extinguish them. Oh, and they make the most excellent soup; I should like to pay for it. Though I am every bit deserving of being given this thanks, I am slightly sickened by the magnitude of their unbridled charity. I should hope the Ninth Silence eats more comfortably than we."
 
   elene-sauvageau:
     type: Friend, probably.
-    description: "Dearest Elene, We've had our moments of abrasion but I much prefer she to her predecessor. I'd like to avoid slighting her but has become something of habit."
+    description: "Dearest Elene, We've had our moments of abrasion but I much prefer she to her predecessor. I'd like to avoid slighting her but it has become something of a habit."
 
   dotor-drep: 
     type: Friend
-    description: "Curious fellow. One of my greatest customers despite no true agreement between us, though I wish he'd stop looking at me like that."
+    description: "Curious fellow. One of my greatest customers despite any sort of formal trade agreement or bargaining, though I wish he'd stop looking at me like that."
 
   venessa-sunset: 
     type: Frenenemy
-    description: "Pristine at the surface, she had class; that I respect. But she was rotten. Rotted through all the way to marrow under that shadowy brim. Her soul, her business, her prices. All foul and odoriferous."
+    description: "Pretty hat, ugly prices."
 
   allyn-asubaki:
     type: Daughter-for-tax-purposes
-    description: "Young ones are universally unlearned but that is not my responsibility to amend, I am far too busy with affairs of actual importance."
+    description: "I do not understand the insistence of parenthood. I was not parented and I became the most perfect creature to exist. She is privileged to follow my example."
+
+  penelope-sandoval:
+    type: Acquaintance
+    description: "She assumes a mild and skittish acquittance. It is much like watching prey seize in devouring jaws."
+
+  magnus:
+    type: Ex-landlord
+    description: "I did not expect someone of such broad physique to deal in alchemy. Is it the result of a potion?"
+
+  miralis:
+    type: Friend   
+    description: "A competent engineer. Perhaps I should induct my own child into this line of work? It is easier to crawl between the machinery when you are so miniscule."
+
+  halcyon:
+    type: Friend
+    description: "The ship he acquired secondhand was a nightmare. I could not let such engineering go neglected and offered to refit it myself, free of any charge. A nightmare most amusing while it lasted, however. As for Halcyon himself, had I a heart I could almost find his frailty endearing."
+
+  thallium-blastum:
+    type: Friend
+    description: "I share an interest in any man who gives compassion to rail."
 ---
 ## About
 > "I have never done anything bad in my life. Ever."
