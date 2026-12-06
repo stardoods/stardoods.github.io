@@ -20,6 +20,9 @@ skills:
   Public Speaking: 1
 
 relationships:
+  elene-sauvageau:
+    type: Business partners (on paper)
+    description: "You're quite the strange one, aren't you? Your way of thinking is so strange, yet perfectly readable. Nonetheless, I hope you're able to bless my rest tonight. This expedition's been... ah, don't worry about it. Get me a cup of tea, won't you?"
 ---
 ## About
 > "The fact that I'm still here means there's still a chance, slim it may be."

@@ -37,7 +37,7 @@ relationships:
 
   sebastian-grunhaut:
     type: Business partners
-    description: "Care to explain why a majority of these papers I recently received have your name on it?"
+    description: "Care to explain why a majority of these papers I recently received have your name on them?"
   
   miralis:
     type: Friend
