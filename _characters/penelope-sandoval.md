@@ -26,7 +26,7 @@ relationships:
   
   ace-nightwing:
     type: Friendly
-    description: ""
+    description: "... Thank you for the food. I must admit, it's one of the things that keep me coming back here."
   
   magnus:
     type: Friendly
