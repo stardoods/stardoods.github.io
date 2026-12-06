@@ -22,7 +22,7 @@ skills:
 relationships:
   elene-sauvageau:
     type: Business partners (on paper)
-    description: "You're quite the strange one, aren't you? Your way of thinking is so strange, yet perfectly readable. Nonetheless, I hope you're able to bless my rest tonight. This expedition's been... ah, don't worry about it. Get me a cup of tea, won't you?"
+    description: "You're quite the strange one, aren't you? Your way of thinking is so peculiar, yet perfectly readable. Nonetheless, I hope you're able to bless my rest tonight. This expedition's been... ah, don't worry about it. Get me a cup of tea, won't you?"
   
   ace-nightwing:
     type: Friendly
@@ -48,7 +48,7 @@ relationships:
     type: Not really used to
     description: "If you're interested in eating someone's soul, I doubt you'll find mine particularly tasty. So you should, um, probably find something or someone else to feast on if you absolutely must--"
 
-  Venessa-Sunset:
+  venessa-sunset:
     type: Hatred and fear
     Description: "I hope you realize just how much harm you've done across the land. Or maybe you know, and just don't care, huh?... I- I hope I never see your face again. If I do, I'll just take your life myself, no matter what it takes. You hear that?! You'll be banished, mark my damn words..!"
 
