@@ -42,7 +42,7 @@ relationships:
   
   allyn-asubaki:
     type: Uncertain
-    description: "How do you... live like this? I- no, please don't take offense, I'm just- I'm just genuienly curious."
+    description: "How do you... live like this? I- no, please don't take offense, I'm just- I'm just genuinely curious."
   
   alliyse-lyrina:
     type: Not really used to
@@ -50,7 +50,7 @@ relationships:
 
   venessa-sunset:
     type: Hatred and fear
-    Description: "I hope you realize just how much harm you've done across the land. Or maybe you know, and just don't care, huh?... I- I hope I never see your face again. If I do, I'll just take your life myself, no matter what it takes. You hear that?! You'll be banished, mark my damn words..!"
+    description: "I hope you realize just how much harm you've done across the land. Or maybe you know, and just don't care, huh?... I- I hope I never see your face again. If I do, I'll just take your life myself, no matter what it takes. You hear that?! You'll be banished, mark my damn words..!"
 
 ---
 ## About
