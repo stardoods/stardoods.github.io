@@ -1,7 +1,7 @@
 ---
-gender: 
+gender: Female
 pronouns: She/Her
-profession: 
+profession: Unknown
 artfight-id: 7632230
 
 affiliation:
@@ -9,8 +9,18 @@ affiliation:
 tags:
 
 relationships:
+  elene-sauvageau:
+    type: Former employee
+    description: "She's stopped sending me letters, has she? A shame, I would've liked to keep in touch. Ah well, what does it matter?"
+  
   sebastian-grunhaut:
-    description: "I do not miss his company."
+    type: Former business partner
+    description: "Ah, what a fascinating business partner he was. I'm sure we could've achieved something big together. Even so, I do not miss his company."
+  
+  penelope-sandoval:
+    type: Former adoptive daughter
+    description: "Oh, she's just adorable, isn't she? Poor little thing was trapped for so long, starving for all eternity... Penélope? Oh, you mean the village girl? I thought her death was old news, did you not know? I hope she rests in peace."
+
 ---
 ## About
 > "Ara, Ara"
