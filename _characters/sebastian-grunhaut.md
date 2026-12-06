@@ -61,6 +61,10 @@ relationships:
   thallium-blastum:
     type: Friend
     description: "I share an interest in any man who gives compassion to rail."
+
+  mag:
+    type: Soon-to-be-Husband-for-tax-purposes
+    description: "They're alright, I suppose. Keeps the child and itself fed but I do wish they'd stop leaving such a mess at the station."
 ---
 ## About
 > "I have never done anything bad in my life. Ever."

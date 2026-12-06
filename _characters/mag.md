@@ -18,11 +18,11 @@ skills:
   Being Found: 0
 
 relationships:
-  Sebastian Grünhaut:
+  sebastian-grunhaut:
     type: Soon-to-be-Husband
     description: "He promised free train rides for life and lets me stick my head out the windows!"
 
-  Allyn Asubaki:
+  allyn-asubaki:
    type: Adoptive Daughter
    desciption: "Wish she would stop burning the fish when I try and teach her."
 
