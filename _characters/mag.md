@@ -24,7 +24,7 @@ relationships:
 
   allyn-asubaki:
    type: Adoptive Daughter
-   desciption: "Wish she would stop burning the fish when I try and teach her."
+   description: "Wish she would stop burning the fish when I try and teach her."
 
   alliyse-lyrina:
     type: Spicy Adoptive Daughter
