@@ -53,15 +53,24 @@ svg {
   margin:auto;
 }
 
-  button {
-      color: var(--light);
-      background-color: var(--dark);
-      border-style: hidden;
-      border-radius:3rem;
-      padding:0.5rem 1rem 0.5rem 1rem;
-      font-weight: 700;
-      &:hover{background-color: var(--accent);}
-  }
+button {
+    color: var(--light);
+    background-color: var(--dark);
+    border-style: hidden;
+    border-radius:3rem;
+    padding:0.5rem 1rem 0.5rem 1rem;
+    font-weight: 700;
+    &:hover{background-color: var(--accent);}
+}
+
+.solid-box {
+  background-color: var(--dark);
+  h1, h2, h3{ margin: 0.4rem 0 0.4rem 0; }
+  span, p, h1, h2, h3, i, dd, dt, blockquote, li, label { color:var(--light); }
+  padding: 1.2rem;
+  margin: 1rem 0 1rem 0;
+  border-radius:1rem;
+}
 
 
 /* Disable default input cancel button */

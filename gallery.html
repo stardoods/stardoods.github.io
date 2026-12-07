@@ -5,7 +5,7 @@ title: Gallery
 
 <head>
     <link rel="stylesheet" href="{{site.baseurl}}/assets/css/justifiedGallery.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css" />
+    <link rel="stylesheet" href="{{site.baseurl}}/assets/css/glightbox.css" />
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/justifiedGallery/3.8.1/js/jquery.justifiedGallery.min.js"></script>
@@ -13,7 +13,7 @@ title: Gallery
     <script src="{{site.baseurl}}/assets/js/gallery.js" defer></script>
 </head>
 
-{% assign img_files = site.static_files | where_exp: "file", "file.path contains '/gallery/'"%}
+{% assign img_files = site.static_files | where_exp: "file", "file.path contains '/gallery/'" %}
 
 {% assign authors = "" | split: "" %}
 {% assign tags = "" | split: "" %}
@@ -24,7 +24,6 @@ title: Gallery
 
     {% assign author = path_parts[0] %}
     {% assign filename = path_parts[1] %}
-
     {% assign metadata = site.data.gallery[author][filename] %}
 
     {% unless author == "" %}
@@ -40,26 +39,96 @@ title: Gallery
 {% assign tags = tags | uniq | sort %}
 
 
+{% assign author_sort = "" | split: "" %}
+
+{% for author in authors %}
+    {% assign author_count = 0 %}
+
+    {% for img in img_files %}
+        {% assign relative_path = img.path | remove_first: "/assets/img/gallery/" %}
+        {% assign path_parts = relative_path | split: "/" %}
+
+        {% if path_parts[0] == author %}
+            {% assign author_count = author_count | plus: 1 %}
+        {% endif %}
+    {% endfor %}
+
+    {% assign padded_count = author_count | prepend: "00000" | slice: -5, 5 %}
+    {% assign sort_entry = padded_count | append: "|" | append: author %}
+    {% assign author_sort = author_sort | push: sort_entry %}
+{% endfor %}
+
+{% assign author_sort = author_sort | sort | reverse %}
+
+
+{% assign tag_sort = "" | split: "" %}
+
+{% for tag in tags %}
+    {% assign tag_count = 0 %}
+
+    {% for img in img_files %}
+        {% assign relative_path = img.path | remove_first: "/assets/img/gallery/" %}
+        {% assign path_parts = relative_path | split: "/" %}
+
+        {% assign author = path_parts[0] %}
+        {% assign filename = path_parts[1] %}
+        {% assign metadata = site.data.gallery[author][filename] %}
+
+        {% if metadata.tags contains tag %}
+            {% assign tag_count = tag_count | plus: 1 %}
+        {% endif %}
+    {% endfor %}
+
+    {% assign padded_count = tag_count | prepend: "00000" | slice: -5, 5 %}
+    {% assign sort_entry = padded_count | append: "|" | append: tag %}
+    {% assign tag_sort = tag_sort | push: sort_entry %}
+{% endfor %}
+
+{% assign tag_sort = tag_sort | sort | reverse %}
+
+
 <div id="gallery-filters">
 
-    <div class="author-filters">
+    <div class="solid-box" id="author-filters">
         <h3>Authors</h3>
-        {% for author in authors %}
-        <label>
-            <input type="checkbox" class="author-filter" value="{{author | escape}}">
-            {{author}}
-        </label>
-        {% endfor %}
+
+        <div class="gallery-filter-list">
+            {% for entry in author_sort %}
+                {% assign parts = entry | split: "|" %}
+                {% assign author_count = parts[0] | plus: 0 %}
+                {% assign author = parts[1] %}
+
+                <label class="gallery-filter-label">
+                    <input type="checkbox" class="author-filter"
+                           value="{{ author | escape }}">
+                    <span class="gallery-filter-text">
+                        {{ author }}
+                        <span class="gallery-filter-count">({{ author_count }})</span>
+                    </span>
+                </label>
+            {% endfor %}
+        </div>
     </div>
 
-    <div class="tag-filters">
+    <div class="solid-box" id="tag-filters">
         <h3>Characters</h3>
-        {% for tag in tags %}
-        <label>
-            <input type="checkbox" class="tag-filter" value="{{tag | escape}}">
-            {{tag}}
-        </label>
-        {% endfor %}
+
+        <div class="gallery-filter-list">
+            {% for entry in tag_sort %}
+                {% assign parts = entry | split: "|" %}
+                {% assign tag_count = parts[0] | plus: 0 %}
+                {% assign tag = parts[1] %}
+
+                <label class="gallery-filter-label">
+                    <input type="checkbox" class="tag-filter"
+                           value="{{ tag | escape }}">
+                    <span class="gallery-filter-text">
+                        {{ tag }}
+                        <span class="gallery-filter-count">({{ tag_count }})</span>
+                    </span>
+                </label>
+            {% endfor %}
+        </div>
     </div>
 
     <button id="clear-filters">Clear Filters</button>
@@ -78,13 +147,32 @@ title: Gallery
 
         {% assign metadata = site.data.gallery[author][filename] %}
 
-        <div class="gallery-item" 
-            data-author="{{author | escape}}" 
-            data-date="{{date | escape}}"
-            data-tags="{{metadata.tags | join: ',' | escape}}"
-        >
-            <a href="{{img.path | relative_url}}" class="glightbox" title="{{metadata.alt | default: filename | escape}}">
-                <img src="{{img.path | relative_url}}" alt="{{metadata.title | default: filename | escape}}">
+         {% capture lightbox_tags %}
+                {% if metadata.tags and metadata.tags.size > 0 %}
+                        {% for tag in metadata.tags %}
+                            <a href="{{ site.baseurl }}/characters/{{ tag | slugify }}/">
+                                <span class="tag">
+                                    {{ tag }}
+                                </span>
+                            </a>
+                        {% endfor %}
+                {% endif %}
+        {% endcapture %}
+
+        <div class="gallery-item" data-author="{{ author | escape }}" data-date="{{ date | escape }}" data-tags="{{ metadata.tags | join: ',' | escape }}">
+            <a href="{{ img.path | relative_url }}" class="glightbox" data-title="{{ metadata.title | default: filename | escape }}"
+                data-description="
+                    {% if metadata.alt %}
+                        <p> {{ metadata.alt }} </p>
+                    {% endif %}
+
+                    <p> Author: {{ author }} </p>
+                    {{ lightbox_tags | strip_newlines | strip | escape }}
+                "
+                >
+                <img src="{{ img.path | relative_url }}"
+                     alt="{{ metadata.title | default: filename | escape }}"
+                >
             </a>
         </div>
     {% endfor %}

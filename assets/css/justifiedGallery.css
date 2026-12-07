@@ -8,6 +8,7 @@
   width: 100%;
   position: relative;
   overflow: hidden;
+  margin-top: 24px;
 }
 .justified-gallery > a,
 .justified-gallery > div,
@@ -110,4 +111,34 @@
 }
 .gallery-item.filtered-out {
     display: none !important;
+}
+
+.gallery-filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+}
+
+.gallery-filter-label {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.gallery-filter-label input {
+    display: none;
+}
+
+.gallery-filter-text, .gallery-filter-count {
+    color: var(--light);
+    scale: 4px;
+    transition: color 0.3s ease, transform 0.3s ease, font-weight 0.3s ease;
+}
+
+.gallery-filter-label:has(input:checked) .gallery-filter-text,
+.gallery-filter-label:has(input:checked) .gallery-filter-count {
+    color: var(--accent);
+    transform: scale(1.05);
+    font-weight: 700;
 }

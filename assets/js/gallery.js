@@ -3,7 +3,8 @@ $(document).ready(function () {
   const baseOptions = {
     rowHeight: 285,
     margins: 10,
-    lastRow: "nojustify"
+    lastRow: "nojustify",
+    captions: false
   };
 
   function initLightbox() {
@@ -77,7 +78,7 @@ $(document).ready(function () {
   $(".tag-filter").on("change", filterGallery);
 
   $("#clear-filters").on("click", function () {
-    $(".author-filter").prop("checked", true);
+    $(".author-filter").prop("checked", false);
     $(".tag-filter").prop("checked", false);
     filterGallery();
   });
