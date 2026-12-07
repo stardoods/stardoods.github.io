@@ -32,8 +32,8 @@ html, body {
 }
 
 a { text-decoration:none;}
-span, p, h1, h2, h3, i, dd, dt, blockquote, li { color:var(--dark); }
-a, span, p { font-family:'Lucida Sans', sans-serif; }
+span, p, h1, h2, h3, i, dd, dt, blockquote, li, label { color:var(--dark); }
+a, span, p, label { font-family:'Lucida Sans', sans-serif; }
 h1, h2, h3, mark {
   margin:0;
   font-family:Helvetica, sans-serif;
@@ -53,11 +53,16 @@ svg {
   margin:auto;
 }
 
-button {
-  border:none;
-  background:none;
-  padding:0;
-}
+  button {
+      color: var(--light);
+      background-color: var(--dark);
+      border-style: hidden;
+      border-radius:3rem;
+      padding:0.5rem 1rem 0.5rem 1rem;
+      font-weight: 700;
+      &:hover{background-color: var(--accent);}
+  }
+
 
 /* Disable default input cancel button */
 input::-ms-clear,

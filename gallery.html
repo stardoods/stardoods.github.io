@@ -3,16 +3,83 @@ layout: default
 title: Gallery
 ---
 
-<link rel="stylesheet" href="{{site.baseurl}}/assets/css/justifiedGallery.css" />
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/justifiedGallery/3.8.1/js/jquery.justifiedGallery.min.js"></script>
-<script src="{{site.baseurl}}/assets/js/gallery.js" defer></script>
+<head>
+    <link rel="stylesheet" href="{{site.baseurl}}/assets/css/justifiedGallery.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/justifiedGallery/3.8.1/js/jquery.justifiedGallery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js" defer></script>
+    <script src="{{site.baseurl}}/assets/js/gallery.js" defer></script>
+</head>
+
+{% assign authors = "" | split: "" %}
+{% assign tags = "" | split: "" %}
+
+{% for image in site.data.gallery %}
+    {% assign author = image[1].author | strip %}
+
+    {% unless author == "" %}
+        {% assign authors = authors | push: author %}
+    {% endunless %}
+
+    {% for tag in image[1].tags %}
+        {% assign tag = tag | strip %}
+        {% assign tags = tags | push: tag %}
+    {% endfor %}
+{% endfor %}
+
+{% assign authors = authors | uniq | sort %}
+{% assign tags = tags | uniq | sort %}
+
+<div id="gallery-filters">
+    <div class="author-filters">
+        <h3>Authors</h3>
+
+        {% for author in authors %}
+            <label>
+                <input type="checkbox" class="author-filter" value="{{author}}" checked>
+                {{author}}
+            </label>
+        {% endfor %}
+    </div>
+
+    <div class="tag-filters">
+        <h3>Characters</h3>
+
+        {% for tag in tags %}
+            <label>
+                <input type="checkbox" class="tag-filter" value="{{tag}}">
+                {{tag}}
+            </label>
+        {% endfor %}
+    </div>
+
+    <button id="clear-filters">Clear Filters</button>
+</div>
+
 
 <div id="gallery">
     {% assign img_files = site.static_files | where: "gallery_img", true %}
+    
     {% for img in img_files %}
-        <div>
-            <img alt="{{img.name}}" src="{{site.baseurl}}{{img.path}}">
-        </div>
+        {% assign metadata = site.data.gallery[img.name] %}
+        
+        <div class="gallery-item"
+            data-author="{{metadata.author | default: '' | escape}}"
+            data-tags="{{metadata.tags | join: ', ' | escape}}"
+            >
+            
+            <a 
+            href="{{site.baseurl}}{{img.path}}" 
+            class="glightbox" 
+            title="{{metadata.alt | default: img.name | escape }}" 
+            >
+
+            <img 
+            src="{{site.baseurl}}{{img.path}}" 
+            alt="{{metadata.title | default: img.name | escape }}"
+            >
+        </a></div>
     {% endfor %}
 </div>

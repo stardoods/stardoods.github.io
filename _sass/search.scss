@@ -85,6 +85,7 @@
     transform:translateY(50%);
     font-size:14px;
     background:var(--dark) !important;
+    padding:0;
 
     svg { 
       fill:var(--light) !important;
@@ -92,8 +93,7 @@
     }
 
     &:hover {
-      background:var(--light) !important;
-      svg {fill:var(--dark) !important};
+      border:3px solid var(--accent);
     }
   }
 }

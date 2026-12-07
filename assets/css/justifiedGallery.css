@@ -108,3 +108,6 @@
   background-color: #000;
   border-radius: 6px;
 }
+.gallery-item.filtered-out {
+    display: none !important;
+}
