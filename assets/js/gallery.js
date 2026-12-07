@@ -45,11 +45,9 @@ $(document).ready(function () {
         .map(tag => tag.trim())
         .filter(Boolean);
 
-      const authorMatch =
-        selectedAuthors.includes(author);
+      const authorMatch = selectedAuthors.length === 0 || selectedAuthors.includes(author);
 
-      const tagMatch =
-        selectedTags.every(tag => tags.includes(tag));
+      const tagMatch = selectedTags.every(tag => tags.includes(tag));
 
       const matches = authorMatch && tagMatch;
 
@@ -84,7 +82,16 @@ $(document).ready(function () {
     filterGallery();
   });
 
+  // Sorting
+  const sortedItems = $("#gallery > .gallery-item").get().sort(
+    (a, b) => {
+      return b.dataset.date.localeCompare(a.dataset.date);
+    }
+  );
 
+  $("#gallery").append(sortedItems);
+
+  // Init
   filterGallery();
 
 });

@@ -13,18 +13,25 @@ title: Gallery
     <script src="{{site.baseurl}}/assets/js/gallery.js" defer></script>
 </head>
 
+{% assign img_files = site.static_files | where_exp: "file", "file.path contains '/gallery/'"%}
+
 {% assign authors = "" | split: "" %}
 {% assign tags = "" | split: "" %}
 
-{% for image in site.data.gallery %}
-    {% assign author = image[1].author | strip %}
+{% for img in img_files %}
+    {% assign relative_path = img.path | remove_first: "/assets/img/gallery/" %}
+    {% assign path_parts = relative_path | split: "/" %}
+
+    {% assign author = path_parts[0] %}
+    {% assign filename = path_parts[1] %}
+
+    {% assign metadata = site.data.gallery[author][filename] %}
 
     {% unless author == "" %}
         {% assign authors = authors | push: author %}
     {% endunless %}
 
-    {% for tag in image[1].tags %}
-        {% assign tag = tag | strip %}
+    {% for tag in metadata.tags %}
         {% assign tags = tags | push: tag %}
     {% endfor %}
 {% endfor %}
@@ -32,54 +39,53 @@ title: Gallery
 {% assign authors = authors | uniq | sort %}
 {% assign tags = tags | uniq | sort %}
 
+
 <div id="gallery-filters">
+
     <div class="author-filters">
         <h3>Authors</h3>
-
         {% for author in authors %}
-            <label>
-                <input type="checkbox" class="author-filter" value="{{author}}" checked>
-                {{author}}
-            </label>
+        <label>
+            <input type="checkbox" class="author-filter" value="{{author | escape}}">
+            {{author}}
+        </label>
         {% endfor %}
     </div>
 
     <div class="tag-filters">
         <h3>Characters</h3>
-
         {% for tag in tags %}
-            <label>
-                <input type="checkbox" class="tag-filter" value="{{tag}}">
-                {{tag}}
-            </label>
+        <label>
+            <input type="checkbox" class="tag-filter" value="{{tag | escape}}">
+            {{tag}}
+        </label>
         {% endfor %}
     </div>
 
     <button id="clear-filters">Clear Filters</button>
+
 </div>
 
 
 <div id="gallery">
-    {% assign img_files = site.static_files | where: "gallery_img", true %}
-    
     {% for img in img_files %}
-        {% assign metadata = site.data.gallery[img.name] %}
-        
-        <div class="gallery-item"
-            data-author="{{metadata.author | default: '' | escape}}"
-            data-tags="{{metadata.tags | join: ', ' | escape}}"
-            >
-            
-            <a 
-            href="{{site.baseurl}}{{img.path}}" 
-            class="glightbox" 
-            title="{{metadata.alt | default: img.name | escape }}" 
-            >
+        {% assign relative_path = img.path | remove_first: "/assets/img/gallery/" %}
+        {% assign path_parts = relative_path | split: "/" %}
 
-            <img 
-            src="{{site.baseurl}}{{img.path}}" 
-            alt="{{metadata.title | default: img.name | escape }}"
-            >
-        </a></div>
+        {% assign author = path_parts[0] %}
+        {% assign filename = path_parts[1] %}
+        {% assign date = img.basename %}
+
+        {% assign metadata = site.data.gallery[author][filename] %}
+
+        <div class="gallery-item" 
+            data-author="{{author | escape}}" 
+            data-date="{{date | escape}}"
+            data-tags="{{metadata.tags | join: ',' | escape}}"
+        >
+            <a href="{{img.path | relative_url}}" class="glightbox" title="{{metadata.alt | default: filename | escape}}">
+                <img src="{{img.path | relative_url}}" alt="{{metadata.title | default: filename | escape}}">
+            </a>
+        </div>
     {% endfor %}
 </div>
