@@ -27,7 +27,7 @@ relationships:
 
     thallium-blastum: 
         type: Father Figure
-        description: (He taught him as much as he could, immensely thankful to have met him, fiercely determined to Save him.)
+        description: (He taught him as much as he could, immensely thankful to have met him, fiercely determined to save him.)
 
     sebastian-grunhaut:
         type: Friends!
@@ -35,7 +35,7 @@ relationships:
 
     phio:
         type: Oldest Friend
-        description: (Very Happy to talk to, currently trying to sneak past to go save Thallium and is certain he can do it.)
+        description: (Very happy to talk to, currently trying to sneak past to go save Thallium and is certain he can do it.)
 
     venessa-sunset:
         type: Strange Lady
@@ -46,7 +46,7 @@ relationships:
 ## About
 > "Count your days, meaniehead! >:)"
 
-Miralis is a Skykid from Auricsand Beaches of the west. It is unknown exactly how old he is but it is known he is around several centuries old (his birthday is around October time). Despite his age, Miralis has a very childlike soul and is constantly friendly and optimistic. He will always greet friends and associates with as close to a smile as his golden mask can make.
+Miralis is a Skykid from the Auricsand Beaches of the west. It is unknown exactly how old he is but it is known he is around several centuries old (his birthday is around October time). Despite his age, Miralis has a very childlike soul and is constantly friendly and optimistic. He will always greet friends and associates with as close to a smile as his golden mask can make.
 
 His mask is made from the sands of his beach as all Skykid masks are, though he has made changes to it over the years. The most recent being the addition of 2 blue spots under his eyes to represent his connection to his surrogate father, [Thallium].
 
