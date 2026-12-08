@@ -124,33 +124,39 @@
     align-items: center;
     white-space: nowrap;
     cursor: pointer;
+    background-color: var(--light);
+    border-style: hidden;
+    border-radius: 1.5rem;
+    padding:0.4rem 1rem 0.4rem 1rem;
+    font-weight: 400;
+    font-size: 1rem !important;
+    &:hover{
+      background-color: var(--accent); 
+      .gallery-filter-text, .gallery-filter-count {
+        color: var(--light) !important;
+      }
+    }
 }
 
 .gallery-filter-label input {
     display: none;
 }
 
-.gallery-filter-label::before {
-    content: "☆";
-    font-size: 1.4em;
-    margin-right: 5px;
-}
-
-.gallery-filter-label:has(input:checked)::before {
-    content: "★";
-    color: var(--accent);
-}
-
 .gallery-filter-label:has(input:checked) .gallery-filter-text,
 .gallery-filter-label:has(input:checked) .gallery-filter-count {
-    color: var(--accent);
+    color: var(--light) !important;
     transform: scale(1.05);
-    font-weight: 700;
+    font-weight: 600;
 }
 
+.gallery-filter-label:has(input:checked) {
+  background-color: var(--accent);
+} 
+
+
 .gallery-filter-text, .gallery-filter-count {
-    color: var(--light);
+    color: var(--dark) !important;
     scale: 4px;
-    transition: color 0.3s ease, transform 0.3s ease, font-weight 0.3s ease;
+    transition: color 0.2s ease, transform 0.2s ease, font-weight 0.2s ease;
 }
 

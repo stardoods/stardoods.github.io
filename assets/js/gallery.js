@@ -17,7 +17,7 @@ $(document).ready(function () {
       loop: true,
       touchNavigation: true,
       closeButton: true,
-      zoomable: true
+      autoplayVideos: false
     });
   }
 
