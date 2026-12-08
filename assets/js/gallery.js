@@ -14,12 +14,11 @@ $(document).ready(function () {
 
     lightbox = GLightbox({
       selector: '#gallery .gallery-item:not(.filtered-out) .glightbox',
-      loop: false,
+      loop: true,
       touchNavigation: true,
       closeButton: true,
       autoplayVideos: false,
       preload: false,
-      zoomable: false
     });
   }
 
