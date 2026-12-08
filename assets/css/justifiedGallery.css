@@ -130,10 +130,15 @@
     display: none;
 }
 
-.gallery-filter-text, .gallery-filter-count {
-    color: var(--light);
-    scale: 4px;
-    transition: color 0.3s ease, transform 0.3s ease, font-weight 0.3s ease;
+.gallery-filter-label::before {
+    content: "☆";
+    font-size: 1.4em;
+    margin-right: 5px;
+}
+
+.gallery-filter-label:has(input:checked)::before {
+    content: "★";
+    color: var(--accent);
 }
 
 .gallery-filter-label:has(input:checked) .gallery-filter-text,
@@ -142,3 +147,10 @@
     transform: scale(1.05);
     font-weight: 700;
 }
+
+.gallery-filter-text, .gallery-filter-count {
+    color: var(--light);
+    scale: 4px;
+    transition: color 0.3s ease, transform 0.3s ease, font-weight 0.3s ease;
+}
+
