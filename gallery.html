@@ -5,7 +5,8 @@ title: Gallery
 
 <head>
     <link rel="stylesheet" href="{{site.baseurl}}/assets/css/justifiedGallery.css" />
-    <link rel="stylesheet" href="{{site.baseurl}}/assets/css/glightbox.css" />
+    <!-- <link rel="stylesheet" href="{{site.baseurl}}/assets/css/glightbox.css" /> -->
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css">
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/justifiedGallery/3.8.1/js/jquery.justifiedGallery.min.js"></script>
@@ -163,10 +164,10 @@ title: Gallery
             <a href="{{ img.path | relative_url }}" class="glightbox" data-title="{{ metadata.title | default: filename | escape }}"
                 data-description="
                     {% if metadata.alt %}
-                        <p> {{ metadata.alt }} </p>
+                        <p> {{ metadata.alt | escape }} </p>
                     {% endif %}
 
-                    <p> Author: {{ author }} </p>
+                    <p> Author: {{ author | escape }} </p>
                     {{ lightbox_tags | strip_newlines | strip | escape }}
                 "
                 >
