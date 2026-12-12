@@ -1,7 +1,7 @@
 ---
 title: Sebastian Grünhaut
-gender: Male
-pronouns: He/They
+gender: Agender
+pronouns: He/Him
 profession: Railway Engineer
 artfight-id: 6406415
 
@@ -82,6 +82,14 @@ In the Year 21 trial, [Aral'lyre] V. Sebastian Grünhaut, the court ruled agains
 Multiple tragedies against villagers have been attributed to the CEO who has denied any wrongdoing. He has been implicated in the Lakia Village Massacre which involved the eradication of an entire village - population, buildings and all - from the Lakia District of Stardoods Central. He claims the population had all been wiped out either by blight or by walking onto train tracks, something he had protected them against by building walls and gates around them. Nearby villages unanimously found this effort to be a half-hearted attempt to cover up his true intent: to erase all trace of villager culture for industrial and railway progress. He refused to offer any compensation for causing [disruption within Starryville][villager no reparations] and was [found to have left a beheaded villager's head in the village square][villager beheading] with the note “Keep your vermin off my property.” 
 
 A great body of evidence points to Sebastian murdering [Tabby] who was impaled on a stalactite trap hidden in their home. The motivation is assumed to be in response to Tabby enslaving [Berta] as a sign was found near the trap, protesting this act. Tabby had been accused of embezzeling public resources at the time and the murder could be interpreted as vigilantism. As of Year 111, no legal action has been taken against either Sebastian or Tabby.
+
+## Trivia
+- He is completely indifferent, uninterested and/or oblivious to romance and sexuality. He would be considered aroace but accepts no such label.
+- He hates any vehicle that inhibits the ability to stand up and walk.
+- He considers himself neither zombie nor blight and finds the attributions offensive. He prefers people not speak on his physical form (unless it is to flatter) as it is a "wasteful discussion".
+- If video games existed, his favourite would be Factorio. His least favourite genre would be visual novels.
+- The only underwear he owns are heart-patterned boxer shorts as he finds them "humorous".
+- His favourite biome is the Plains as it presents the least amount of effort and cost to lay track on its flat, open terrain.
 
 [Venessa Sunset]: {{site.baseurl}}/characters/venessa-sunset
 [Aral'lyre]: {{site.baseurl}}/characters/aral'lyre
